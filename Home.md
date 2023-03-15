@@ -29,4 +29,41 @@ By using this master-slave arrangement, the flip-flop avoids race conditions and
 
 ### Working 
 
+![sequential-seq14](https://user-images.githubusercontent.com/114757994/225327323-a00b3877-123d-4ff6-b657-eb52f1e7b748.gif)
+
+
 * When the clock pulse goes to 1, the slave is isolated; J and K inputs may affect the state of the system. The slave flip-flop is isolated until the CP goes to 0. When the CP goes back to 0, information is passed from the master flip-flop to the slave and output is obtained.
+* Firstly the master flip flop is positive edge triggered and the slave flip flop is negative edge triggered, so the master responds before the slave.
+
+![image](https://user-images.githubusercontent.com/114757994/225331931-477cbb5f-9214-4f4b-b59b-c85c5dde144e.png)
+
+
+* When J = 0, K = 0, there will be no change in the output with or without clock pulse.
+
+* When J = 1, K = 0, and clock pulse is on positive edge, the output of master flip flop Q is set as high, and when the negative edge of the clock arrives, the output of master flip flop passes through the slave flip flop and produce output.
+
+* When J = 0, K = 1, and clock pulse is one positive edge, the output of master flip flop Q is set as low and Q’ is set as high, when the negative clock edge arrives the Q’ output of the master flip flop feed into the slave flip flop, and that causes to set the output of the slave Q as low.
+
+* When J = K = 1, then at the positive edge of the clock pulse, the master flip flop toggles (means the change of the previous state into its opposite state), and at the negative edge of the clock pulse, the slave flip flop toggles.
+
+![](https://www.allaboutelectronics.org/wp-content/uploads/2022/07/Master-Slave-Flip-Flop_4.png)
+
+### Applications of Master-Slave flipflops
+
+### 1. Counters : 
+
+![](https://www.elprocus.com/wp-content/uploads/2015/09/Electronic-Counter.jpg)
+
+Counters are used in many electronic devices, including digital clocks, timers, and frequency dividers. In these devices, Master-Slave JK flip-flops are used to store and update the count value.
+
+### 2. Memory Chips :
+
+<img src="https://eus-www.sway-cdn.com/s/sS2XFLWxPC25n1ml/images/3YUVIrx5havSr0?quality=1080&isThumbnail=True" alt="ms" width="400" height="300">
+
+Memory chips are used to store binary data for a short period. RAM (Random Access Memory) chips use Master-Slave JK flip-flops to store and retrieve data.
+
+### 3. Digital Signal Processors (DSPs): 
+
+<img src="https://www.kenresearch.com/blog/wp-content/uploads/2021/06/Global-Digital-Signal-Processor-Market.jpg" alt="ms" width="400" height="300">
+
+DSPs are used to process digital signals in real-time. In these devices, Master-Slave JK flip-flops are used in the pipelining and sequencing of digital signal processing operations.
