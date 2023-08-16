@@ -69,4 +69,418 @@ Memory chips are used to store binary data for a short period. RAM (Random Acces
 DSPs are used to process digital signals in real-time. In these devices, Master-Slave JK flip-flops are used in the pipelining and sequencing of digital signal processing operations.
 
 
+// Code your testbench here
+// or browse Examples
+virtual class fifo #(parameter DEPTH=16);
+  
+  pure virtual function void write();
+    pure virtual  function void read();
+  pure virtual  function void is_full();
+  pure virtual function void is_empty();
+   // pure virtual function peek() ;
+  
+  
+    
+endclass
+
+
+class fifo_imp extends fifo;
+  bit wr_en;
+  bit rd_en;
+  
+  rand bit[DEPTH-2:0] data_in;
+  int count;
+int arr[100];
+ 
+  constraint c1{ data_in >0 ;data_in<1000;}
+  
+  
+virtual function void write(); 
+    bit wr_en =1;
+    
+    
+  foreach(arr[i]) 
+      arr[i] = data_in ;
+    //$display("arr= %0d" ,arr[i]);
+ 
+   count++;
+  $display("writing data");
+  $display("data in = %0d" ,data_in);
+ 
+  
+  endfunction
+  
+  
+  virtual function void read();
+   bit rd_en = 1;
+   count--;
+    $display("data is read" );
+ endfunction
+  
+  
+  
+ virtual function void is_full();
+  //  bit wr_en = 1;
+   // bit rd_en = 0;
+  // count=0;
+ //  if(wr_en==1 && rd_en ==0) 
+  // count++;
+    if(count == DEPTH) begin
+      $display("fifo is full");
+      $display("--------------------------------------");
+      $display("fifo overflow");
+     $display("--------------------------------------");
+      
+   end
+  
+ endfunction
+  
+  
+    virtual function void is_empty();
+       // bit wr_en = 0;
+       // bit rd_en = 1;
+       //  count = DEPTH;
+      // if(wr_en==0 && rd_en ==1) 
+    // count--;
+       if(count == 'd0) begin
+         $display("fifo is empty");
+         $display("--------------------------------------");
+   end
+       
+       
+     endfunction
+  
+endclass
+  
+    class fifowith_peek extends fifo_imp;
+      
+     
+      //int arr[100];
+
+  function void peek();
+      
+     
+    
+      bit[DEPTH-1:0] data_out;
+ 
+    if(count==0) begin
+   foreach(arr[i]) 
+     data_out = arr[i];
+     $display("data out = %0d",data_out);
+    end
+        endfunction 
+    
+    endclass
+  
+  module abc;
+    fifo_imp f1;
+    fifowith_peek f2;
+    initial begin
+      f1=new;
+      f2=new;
+      f1=f2;
+      repeat(20) begin
+      f1.randomize();
+      
+      f1.write();
+      
+    
+  f1.read();
+  
+         f2.peek();
+  
+      f1.is_full();
+      f1.is_empty();
+       
+     
+    
+     // $display("data in = %0d" ,f1.data_in);
+      end
+    end
+  endmodule
+
+1] A function that takes an integer array and number 'n' as argument and fills the array with first 'n' integers.
+
+class abc;
+
+ 
+ 
+  function automatic int adc( ref int a[], int n);
+// int n;
+    a=new[n];
+    foreach(a[i]) begin 
+     
+      a[i] = i;
+      //return a[i];
+  
+    end
+  endfunction
+  
+endclass
+abc a1;
+module ed;
+   int x = 30;
+  int arr[];
+  initial begin 
+    a1=new;
+
+    a1.adc(arr,x);
+   
+    $display("  Array = %0p",arr); 
+  end
+endmodule 
+
+-------------------------------------------------------------------------------------------------------------------------------------------------
+
+2] A function that computes the remainder given two numbers 'a' and 'b' i.e. a mod b by repeated subtraction.
+
+class abc;
+
+  
+ 
+  function automatic int adc( int a,b);
+    int rem=a-b;
+    while(rem>b) begin
+      rem=adc(rem,b); // recursion
+      
+
+   end
+  
+   return rem;
+    
+  endfunction
+  
+endclass
+
+abc a1;
+module ed;
+   int x = 100;
+  int y=9;
+  initial begin 
+    a1=new;
+
+------------------------------------------------------------------------------------------------------------------------------------------------
+
+3] A function which given a number returns true if the number is prime, else false
+
+class abc;
+
+  
+ 
+  function automatic int adc( int num);
+    bit r;
+    for(int i=2; i<=num/2;i++)
+      begin 
+        
+        if(num%i==0) begin
+          r=1;
+          
+          
+        break;
+        end
+        else 
+          r=0;
+         
+      end
+          
+        
+    if(r==1)
+      $display(" %0d is not prime",num);
+    else
+      $display("%0d is a prime",num);
+      
+    
+  
+    
+   return 0;
+    
+  endfunction
+  
+endclass
+
+abc a1;
+module ed;
+  int x;
+ bit r;
+  initial begin 
+    a1=new;
+    repeat(10) begin
+      x = $urandom_range(100,1);
+    void'(a1.adc(x));
+    end
+   
+  end
+endmodule 
+
+------------------------------------------------------------------------------------------------------------------------------------------------
+
+4]  A function which uses the fn. in 3 to fill an array with first 'n' primes.
+
+
+
+
+------------------------------------------------------------------------------------------------------------------------------------------------
+
+5] A function to reverse a char array
+
+class ar;
+  function  automatic int para(ref string x[]);
+   string temp;
+
+    int len=x.size();
+    $display("%d",len);
+    for(int i=0;i<len/2;i++)begin
+      temp=x[i];
+     
+      x[i]=x[len-i-1];
+      x[len-i-1]=temp;
+     
+      
+      end
+              
+
+     endfunction
+  
+endclass
+
+module rak;
+  string a[]='{"rak","war","swa","hem"};
+
+  ar ok;
+  initial begin
+    ok=new();
+    ok.para(a);
+    $display("%p",a);
+  end
+endmodule
+
+-----------------------------------------------------------------------------------------------------------------------------------------------
+
+6] Write a constraint for the array[100] to generate a values in the range from 1 to 50. b)if i want 20 value in some random indexes how will you write the constraint ?
+
+
+class arrgen;
+  rand int a[100];
+  int i;
+  constraint c1 {foreach(a[i])a[i] inside {[1:50]};}
+
+  constraint c2 {foreach(a[i]) a[i] dist {20:=60,[1:19]:/50,[21:50]:/ 40};}
+
+endclass
+
+arrgen g;
+
+ module arraygenerator;
+   initial begin
+     g=new();
+     
+      void'(g.randomize());
+       
+       $display("array=%p",g.a);
+  
+   end
+ endmodule
+
+
+------------------------------------------------------------------------------------------------------------------------------------------------
+
+write a sequence which generates output has 1010.... we need to write constaint for this sequence and variable is 15 bit
+
+class abc;
+  rand bit[14:0] a;
+  constraint c1{ foreach (a[i]) a[0]==1;
+                foreach(a[i]) i<14 ->a[i+1] ==~a[i];
+               }
+endclass
+
+module ada;
+  abc a1;
+  initial begin
+    a1= new;
+    
+    repeat(5) begin
+      void'(a1.randomize());
+      $display("%0b",a1.a);
+    end
+  end
+endmodule
+
+------------------------------------------------------------------------------------------------------------------------------------------------
+
+there is array which is randomised and it has 1000 elements and one element is not randomised how you will find it is which element and
+  what location
+
+
+
+
+
+
+
+-----------------------------------------------------------------------------------------------------------------------------------------------
+
+Construct dynamic array with 10 elements initially. Now I want to increase its size by ‘1’ without loss of previous array
+
+module top;
+  int array[];
+  initial begin
+    array = new[10];
+    array ='{ 1,2,3,4,5,6,7,8,9,10};
+    array = new[array.size+1](array);
+    array[10] = 5;
+    $display(" array = %p", array);
+    
+  end
+endmodule
+
+------------------------------------------------------------------------------------------------------------------------------------------------
+
+Constraint for the array[100] to generate the values in the range of 1 to 50. For the above question, I want values 10 and 20 in between
+
+class pack;
+ rand int array[100];
+  constraint c1{foreach(array[i])
+    
+    array[i] inside { [1:50] };}
+endclass
+module top;
+  
+  pack pk = new();
+  initial begin
+    repeat(4)begin
+      void'(pk.randomize() with { foreach(array[i]) array[i] inside {10,20};});
+    $display(" array = %p", pk.array);
+    end
+  end
+endmodule
+
+-----------------------------------------------------------------------------------------------------------------------------------------------
+
+Write a pseudo code to check data integrity. Elaborate on the same.
+For example, let us consider a pass-through design under test(dut).
+Where the dut has a bug and the provided input data does not match the received output. Data from RTL and we observe that few data has been dropped.
+Assume that the input data given to the DUT is ‘hff,’h10,’h20,’h45,’hcc and the output received from the dut is ‘hff,’h20,’h45.
+
+
+
+
+
+
+
+----------------------------------------------------------------------------------------------------------------------------------------------
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
