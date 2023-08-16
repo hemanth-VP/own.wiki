@@ -67,3 +67,6 @@ Memory chips are used to store binary data for a short period. RAM (Random Acces
 <img src="https://www.kenresearch.com/blog/wp-content/uploads/2021/06/Global-Digital-Signal-Processor-Market.jpg" alt="ms" width="400" height="300">
 
 DSPs are used to process digital signals in real-time. In these devices, Master-Slave JK flip-flops are used in the pipelining and sequencing of digital signal processing operations.
+
+
+
